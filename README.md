@@ -2,6 +2,18 @@
 
 Checkpoint report: https://drive.google.com/file/d/1g770Y5qUykiv7fV8qXJDeAzsil7pHX60/view?usp=sharing
 
+Quarter 1 report: https://drive.google.com/file/d/11aLEcrjLj_4_UBijEI7rnTQJxcdCx2kC/view?usp=sharing
+
+## Project question
+
+> **Can we steer a diffusion model to make a specific visual edit, such as adding a requested amount of background
+> blur, while preserving everything else in the scene?**
+
+Blur and scene preservation pull against each other. An edit strong enough to blur the background tends to also
+change the subject, the layout or the content. A blurrier-looking image is therefore not success. Success means the
+requested blur is reached **and** the subject and background are preserved. Every method is compared with simply
+blurring the background of the finished image ("post-processing").
+
 **What this project is.** We study how to *steer* a diffusion model, that is, push its samples toward a desired
 property without retraining it. The work has three parts, each reproducible from this repository:
 
@@ -21,7 +33,7 @@ property without retraining it. The work has three parts, each reproducible from
 Work after round 47 continues in a second repository,
 [DSC180-Capstone](https://github.com/evelynzhang5/DSC180-Capstone) (see [Continuation](#continuation-rounds-48-onward-separate-repository)).
 
-### For the TA: what to run, in order
+### Replication: what to run, in order
 
 | Step | Where | Time (GTX 1080 Ti) | Reproduces |
 |---|---|---|---|
@@ -462,6 +474,46 @@ while preserving the scene? Its README has the current status, and each study ha
 - **Grounded attention plus NA-RFM** (study 5): planned.
 
 The BokehDiff calibration and transparency code from rounds 40–47 was copied there as `bokeh/`.
+
+## Plan for Quarter 2
+
+**Question.** Can reference-based attention preserve scene structure while activation steering controls background
+blur? And how much does that capability depend on fine-tuning?
+
+**Why.**
+- Our results so far show that blur control and scene preservation are hard to get together.
+- Learned directions and sliders change texture or content before they produce enough defocus.
+- Guiding toward an explicit blurred target can add blur during sampling, but the subject still changes.
+- Bokeh Diffusion (Fortes et al., 2025) keeps the scene with *grounded self-attention*: queries come from the
+  unedited reference run, and keys are drawn from both runs. But it trains its model with that mechanism. It is open
+  whether the mechanism works on a frozen model, and whether steering can replace its learned blur conditioning.
+
+**Next experiment** (study 5, frozen plan in DSC180-Capstone, branch `q2-ground55`). This is an untrained adaptation
+of Bokeh Diffusion's attention rule on frozen SD 1.5:
+
+| Arm | Purpose |
+|---|---|
+| Unsteered reference | Baseline |
+| Grounded attention only | Does grounding itself change the image? |
+| NA-RFM only | Existing steering baseline |
+| **NA-RFM + grounded attention** | Is the scene preserved while blur remains? |
+| Random direction + grounding | Is any benefit specific to the learned direction? |
+
+Each arm is judged by target blur reached **and** subject and background preserved, over all 21 development scenes.
+- **Preservation improves and useful blur remains:** confirm on fresh scenes.
+- **Both scene change and blur shrink:** grounding just suppresses the edit.
+- **Learned and random directions perform alike:** no blur-specific benefit is shown.
+
+**After that.**
+- Study what Bokeh Diffusion's fine-tuning contributes, and whether a simpler method could replace it, using matched
+  ablations where compatible weights exist.
+- Possibly compare an unconditioned adapter with a mask-conditioned one, to test whether spatial information is what
+  learned blur control is missing.
+- Any chosen configuration is confirmed once on fresh scenes. We make no claim of an advantage over post-processing
+  until something beats it.
+
+The full proposal is
+[proposal.md in DSC180-Capstone](https://github.com/evelynzhang5/DSC180-Capstone/blob/main/proposal.md).
 
 ## Contribution statement (human and AI)
 
