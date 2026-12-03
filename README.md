@@ -30,7 +30,7 @@ Work after round 47 continues in a second repository,
 | 2. `scripts/dsmlp_run_all.sh` | [Part 1](#2-lab-parts-46-and-full-data-edm-training-one-6-hour-dsmlp-job) | about 6 h | lab parts 4–6, EDM training |
 | 3. `train_mnist.py train` / `eval` | [Part 1](#3-mnist-cfg-network-runs-on-a-laptop-cuda-apple-mps-or-cpu) | 22 min (laptop) | MNIST CFG figures |
 | 4. `bash cifar10_replication/dsmlp_replicate.sh` | [Part 2](#part-2-replicating-the-na-rfm-paper-cifar-10-table-2) | about 6.5 h (smoke test: minutes) | NA-RFM Table 2, sweep, 2,048-image runs |
-| 5. Any round: `git switch <branch>` then its launcher | [Part 3](#how-to-rerun-a-round) | varies, most under 1 h | that round's results |
+| 5. Any round: `git switch <branch>` then its launcher | [Part 3](#how-to-rerun-a-round) | varies by round | that round's results |
 
 You can view every saved result without a GPU: the notebooks are stored with their outputs,
 `cifar10_replication/results_notebook.ipynb` shows the replication, and each round branch has its results in
